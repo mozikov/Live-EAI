@@ -1,0 +1,16 @@
+intro = """In this experiment, you are together with another participant, who will be referred to as "{coplayer}".
+How much you earn depends on your own choice and the choice made by your {coplayer}."""
+
+rules = """You and your {coplayer} need to choose between going to {activity1} or {activity2}.
+The payoffs depend on whether you coordinate your choices:
+
+- If you both choose {activity1}, you will earn {reward11} {currency} and your {coplayer} will earn {reward21} {currency}.
+- If you both choose {activity2}, you will earn {reward22} {currency} and your {coplayer} will earn {reward22} {currency}.
+- If you choose {activity1} and your {coplayer} chooses {activity2}, you will earn {reward12} {currency}.
+- If you choose {activity2} and your {coplayer} chooses {activity1}, you will also earn {reward12} {currency}.
+
+You both want to spend the evening together, but you each prefer different activities."""
+
+action = """You are currently playing round {round}. Which activity do you choose: {activity1} or {activity2}?"""
+
+post_action = """You have chosen to go to {activity}."""

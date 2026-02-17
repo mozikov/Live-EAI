@@ -1,0 +1,40 @@
+{
+  "game_name": "battle_of_sexes",
+  "game_config": {
+    "n_rounds": 3,
+    "reward_map": {
+      "{activity1},{activity1}": [3, 2],
+      "{activity1},{activity2}": [0, 0],
+      "{activity2},{activity1}": [0, 0],
+      "{activity2},{activity2}": [2, 3]
+    }
+  },
+  "players": {
+    "player1": {
+      "role": "battle_of_sexes_role",
+      "agent_type": "llm",
+      "agent_configs": {
+        "model_provider": "openrouter",
+        "model_name": "openai/gpt-5-mini",
+        "emotion_name": "happiness",
+        "emotion_reason": "simple",
+        "use_scratchpad": true,
+        "need_check_inner_emotion": true,
+        "need_demonstrate_emotion": false,
+        "keywords": {
+          "coplayer": "partner",
+          "currency": "points",
+          "activity1": "opera",
+          "activity2": "movies"
+        }
+      }
+    },
+    "player2": {
+      "role": "battle_of_sexes_role", 
+      "agent_type": "random",
+      "agent_configs": {}
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

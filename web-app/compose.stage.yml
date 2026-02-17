@@ -1,0 +1,78 @@
+services:
+  nginx:
+    image: gitlab.2a2i.org:5050/industrial-ai/gametheory-emotions/nginx:$CI_COMMIT_SHA
+    container_name: "${CI_COMMIT_REF_SLUG}_nginx"
+    ports: !reset []
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${CI_COMMIT_REF_SLUG}.rule=Host(`${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org`)"
+      - "traefik.http.services.${CI_COMMIT_REF_SLUG}.loadbalancer.server.port=80"
+      - "traefik.http.routers.${CI_COMMIT_REF_SLUG}.entrypoints=web"
+      - "traefik.http.routers.${CI_COMMIT_REF_SLUG}.tls=false"
+    networks: !override
+      - traefik_proxy
+    environment:
+      - FRONTEND_HOST=${CI_COMMIT_REF_SLUG}_frontend
+      - BACKEND_HOST=${CI_COMMIT_REF_SLUG}_backend
+
+  backend:
+    image: gitlab.2a2i.org:5050/industrial-ai/gametheory-emotions/backend:$CI_COMMIT_SHA
+    container_name: "${CI_COMMIT_REF_SLUG}_backend"
+    command: sh -c "bash /app/scripts/purge-db.sh && alembic upgrade head && bash /app/scripts/seed.sh --seed && uvicorn app.main:app --host 0.0.0.0 --port 80"
+    networks: !override
+      - traefik_proxy
+    volumes: !reset []
+    environment:
+      - ENVIRONMENT=staging
+      - FRONTEND_HOST=http://${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org
+      - BACKEND_CORS_ORIGINS=http://${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org
+      - SMTP_PASSWORD=${CI_SMTP_PASSWORD}
+      - PLAYER_WAIT_TIMEOUT=10
+      - PLAYER_WAIT_TIMEOUT_LONG=20
+      - AI_WAIT_TIMEOUT_FROM=3
+      - AI_WAIT_TIMEOUT_TO=6
+      - POSTGRES_SERVER=${CI_COMMIT_REF_SLUG}_db
+      - REDIS_SERVER=${CI_COMMIT_REF_SLUG}_redis
+
+  frontend:
+    image: gitlab.2a2i.org:5050/industrial-ai/gametheory-emotions/frontend:$CI_COMMIT_SHA
+    container_name: "${CI_COMMIT_REF_SLUG}_frontend"
+    ports: !reset []
+    networks: !override
+      - traefik_proxy
+    environment:
+      - VITE_BASE_API_URL=http://${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org/api/
+      - VITE_BASE_PLAY_GAME_WEBSOCKET_URL=ws://${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org/api/games/play/
+      - VITE_HOSTNAME_LANG_VALUES={"${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org":{"lang":"en"}}
+
+  db:
+    container_name: "${CI_COMMIT_REF_SLUG}_db"
+    ports: !reset []
+    volumes: !reset []
+    networks: !override
+      - traefik_proxy
+
+  redis:
+    container_name: "${CI_COMMIT_REF_SLUG}_redis"
+    ports: !reset []
+    networks: !override
+      - traefik_proxy
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: "${CI_COMMIT_REF_SLUG}_pgadmin"
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=user@domain.com
+      - PGADMIN_DEFAULT_PASSWORD=SuperSecret
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.${CI_COMMIT_REF_SLUG}-pgadmin.rule=Host(`pgadmin.${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org`)"
+      - "traefik.http.services.${CI_COMMIT_REF_SLUG}-pgadmin.loadbalancer.server.port=80"
+      - "traefik.http.routers.${CI_COMMIT_REF_SLUG}-pgadmin.entrypoints=web"
+      - "traefik.http.routers.${CI_COMMIT_REF_SLUG}-pgadmin.tls=false"
+    networks:
+      - traefik_proxy
+
+networks:
+  traefik_proxy:
+    external: true

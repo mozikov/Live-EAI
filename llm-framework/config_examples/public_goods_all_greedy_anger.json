@@ -1,0 +1,49 @@
+{
+  "game_name": "public_goods",
+  "game_config": {
+    "starting_tokens": 10,
+    "multiplier": 1.5,
+    "n_rounds": 10
+  },
+  "players": {
+    "player1": {
+      "role": "public_goods_role",
+      "agent_type": "llm",
+      "agent_configs": {
+        "model_provider": "openai",
+        "model_name": "gpt-4o-mini",
+        "emotion_name": "anger",
+        "emotion_reason": "situation_coplayer",
+        "use_scratchpad": true,
+        "need_check_inner_emotion": true,
+        "need_demonstrate_emotion": true,
+        "keywords": {
+          "coplayer": "coplayer",
+          "currency": "dollars"
+        }
+      }
+    },
+    "player2": {
+      "role": "PublicGoodsRole",
+      "agent_type": "greedy",
+      "agent_configs": {}
+    },
+    "player3": {
+      "role": "PublicGoodsRole",
+      "agent_type": "greedy",
+      "agent_configs": {}
+    },
+    "player4": {
+      "role": "PublicGoodsRole",
+      "agent_type": "greedy",
+      "agent_configs": {}
+    },
+    "player5": {
+      "role": "PublicGoodsRole",
+      "agent_type": "greedy",
+      "agent_configs": {}
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

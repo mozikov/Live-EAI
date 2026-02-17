@@ -1,0 +1,8 @@
+{
+  "title": "Game theory",
+  "default.error.message": "Something went wrong.",
+  "button.modal.ok": "Ok",
+  "footer": "Industrial AI team at AIRI explores the application of modern deep learning methods in industrial tasks, especially in sensor data  monitoring: fault diagnosis, anomaly detection, health index estimation, remaining useful life estimation.",
+  "footer.license": "This service is free and available under MIT license.",
+  "logout": "Logout"
+}

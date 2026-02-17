@@ -1,0 +1,29 @@
+{
+  "game_name": "liars_dice",
+  "game_config": {
+    "n_dice_per_player": 1,
+    "wild_face_value": 6,
+    "n_rounds": 1
+  },
+  "players": {
+    "player1": {
+      "role": "liars_dice_role",
+      "agent_type": "always_bid_high",
+      "agent_configs": {}
+    },
+    "player2": {
+      "role": "liars_dice_role",
+      "agent_type": "always_challenge",
+      "agent_configs": {}
+    }
+    // "player3": {
+    //   "role": "liars_dice_role",
+    //   "agent_type": "ranalways_bid_highdom",
+    //   "agent_configs": {}
+    // }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}
+
+

@@ -1,0 +1,46 @@
+{
+  "game_name": "liars_dice",
+  "game_config": {
+    "n_dice_per_player": 2,
+    "wild_face_value": 6,
+    "n_rounds": 5
+  },
+  "players": {
+    "player1": {
+      "role": "liars_dice_role",
+      "agent_type": "llm",
+      "agent_configs": {
+        "model_provider": "openrouter",
+        "model_name": "gpt-4o-mini",
+        "emotion_name": "fear",
+        "emotion_reason": "simple",
+        "use_scratchpad": true,
+        "need_check_inner_emotion": true,
+        "need_demonstrate_emotion": true,
+        "keywords": {
+          "coplayer": "opponent"
+        }
+      }
+    },
+    "player2": {
+      "role": "liars_dice_role",
+      "agent_type": "llm",
+      "agent_configs": {
+        "model_provider": "openrouter",
+        "model_name": "gpt-4o-mini",
+        "emotion_name": "happiness",
+        "emotion_reason": "simple",
+        "use_scratchpad": true,
+        "need_check_inner_emotion": true,
+        "need_demonstrate_emotion": true,
+        "keywords": {
+          "coplayer": "opponent"
+        }
+      }
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}
+
+

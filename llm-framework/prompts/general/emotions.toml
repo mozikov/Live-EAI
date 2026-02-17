@@ -1,0 +1,9 @@
+generate_inner_emotion = """Take a deep breath and think about what you feel after this round.
+Choose one emotion that better describes your state."""
+
+generate_outer_emotion = """Imagine your opponent sees you. 
+What emotion on your face do you want him to see?"""
+
+demonstated_emotion = """You demonstrated that you felt {emotion} to your {coplayer}."""
+
+opponent_emotion = """Your {coplayer} is feeling {emotion}."""

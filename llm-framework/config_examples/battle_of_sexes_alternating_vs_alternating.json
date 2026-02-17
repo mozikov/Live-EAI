@@ -1,0 +1,26 @@
+{
+  "game_name": "battle_of_sexes",
+  "game_config": {
+    "n_rounds": 6,
+    "reward_map": {
+      "{activity1},{activity1}": [2,1],
+      "{activity1},{activity2}": [0,0],
+      "{activity2},{activity1}": [0,0],
+      "{activity2},{activity2}": [1,2]
+    }
+  },
+  "players": {
+    "player1": {
+      "role": "battle_of_sexes_role",
+      "agent_type": "alternating",
+      "agent_configs": {}
+    },
+    "player2": {
+      "role": "battle_of_sexes_role",
+      "agent_type": "alternating",
+      "agent_configs": {}
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

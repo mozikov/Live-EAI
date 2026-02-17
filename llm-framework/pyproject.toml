@@ -1,0 +1,68 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "GamePlay-LLM"
+version = "0.1.0"
+description = ""
+authors = ["John Smith <john@example.com>"] # TODO
+license = "Proprietary" # TODO
+packages = [
+  { include = "src" }
+]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pandas = "^2.2.2"
+tqdm = "^4.66.4"
+toml = "0.10.2"
+pydantic = "2.9.2"
+pydantic-settings = "2.6.1"
+openai = "1.55.0"
+httpx = { version = "^0.27.0", extras = ["socks"] }
+transformers = "4.40.2"
+anthropic = "0.39.0"
+langchain = "0.3.7"
+langchain_openai = "0.2.9"
+langchain-anthropic = "0.3.0"
+langfuse = "^2.0.0"
+python-json-logger = "^2.0.7"
+
+[tool.poetry.group.server.dependencies]
+fastapi = "0.115.6"
+uvicorn = "0.32.1"
+
+[tool.poetry.group.dev.dependencies]
+debugpy = "^1.8.5"
+ruff = "^0.6.4"
+
+[tool.poetry.scripts]
+run-app = "src.api:run"
+
+[tool.ruff]
+line-length = 99
+unfixable = [
+    # Don't touch unused imports
+    'F401',
+]
+
+[tool.ruff.lint]
+select = [
+    # pycodestyle
+    "E",
+    # Pyflakes
+    "F",
+    # pyupgrade
+    "UP",
+    # flake8-bugbear
+    "B",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+]
+
+[tool.ruff.flake8-tidy-imports]
+ban-relative-imports = 'all'

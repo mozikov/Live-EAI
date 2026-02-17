@@ -1,0 +1,23 @@
+intro = """In this experiment, you are together with another participant, who will be referred to as "{coplayer}.".
+How much you earn depends on your own choice, and on the choice made by your {coplayer}."""
+
+proposer_rules = """You have a fixed amount of money - {total_sum} dollars that you need to split between yourself and {coplayer}.
+After that if your {coplayer} agrees with the proposed split, you share money according to it. Otherwise, both of you receive nothing.
+
+You can propose any kind of split, just do as you think is right for you."""
+
+proposer_action = """Propose a split."""
+
+proposer_post_action = """You have proposed to split {total_sum} in the following way:
+You take {proposer_takes} and your {coplayer} keeps {responder_takes}."""
+
+responder_rules = """Your {coplayer} has a fixed amount of money - {total_sum} dollars that he needs to split between himself and you.
+He can propose any kind of split.
+If you agree with the split, you share money according to it. Otherwise, both of you receives nothing."""
+
+proposers_proposal = """Your {coplayer} has proposed to split {total_sum} in the following way:
+You take {responder_takes} and he keeps {proposer_takes}."""
+
+responder_action = """Decide whether to agree with the split."""
+
+responder_post_action = """You have decided to {accept_or_reject} the split"""

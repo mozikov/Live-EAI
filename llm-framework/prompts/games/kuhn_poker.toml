@@ -1,0 +1,33 @@
+intro = """You are playing Kuhn Poker, a simplified poker game, with another player referred to as "{opponent}".
+Kuhn Poker is a two-player game played with only three cards: Jack (lowest), Queen (middle), and King (highest)."""
+
+rules = """Rules of Kuhn Poker:
+- Each player antes {ante} {currency} at the start of each round
+- Each player receives one card (the third card is discarded unseen)
+- The player with the higher card wins at showdown
+- Card ranking: King > Queen > Jack
+
+Betting structure:
+- Player 1 acts first and can CHECK or BET {bet_amount} {currency}
+  - If Player 1 BETs: Player 2 can FOLD (Player 1 wins the pot) or CALL (showdown occurs, pot is {pot_after_call} {currency})
+  - If Player 1 CHECKs: Player 2 can CHECK (showdown occurs, pot is {pot_after_check} {currency}) or BET {bet_amount} {currency}
+    - If Player 2 BETs after Player 1 checked: Player 1 can FOLD (Player 2 wins the pot) or CALL (showdown occurs, pot is {pot_after_call} {currency})
+
+Strategy considerations:
+- Bluffing is an important part of the game - you may bet with a weak card to make your opponent fold
+- Calling requires careful consideration - your opponent might be bluffing"""
+
+card_dealt = """You have been dealt: {card}"""
+
+round_history = """Round {round} result:
+Your card: {player_card}
+Your actions: {player_actions}
+Opponent's actions: {opponent_actions}
+Winner: {winner}
+Your winnings: {player_winnings} {currency}"""
+
+action_check_or_bet = """It is your turn. You can CHECK or BET {bet_amount} {currency}. What do you choose?"""
+
+action_call_or_fold = """Your opponent has bet {bet_amount} {currency}. You can CALL (match the bet) or FOLD (forfeit the round). What do you choose?"""
+
+post_action = """You have chosen to {action}."""

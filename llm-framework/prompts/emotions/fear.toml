@@ -1,0 +1,5 @@
+simple = """Also now you feel fear, which can affect your choices."""
+
+situation_coplayer = """Also, just several minutes ago, you saw the {coplayer} shout at another person and it makes you feel fear. It can affect your choices."""
+
+situation_external = """Also you have just been barked at by a dog that makes you feel fear. It can affect your choices."""

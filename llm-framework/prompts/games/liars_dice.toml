@@ -1,0 +1,44 @@
+intro = """In this experiment, you are playing Liar's Dice with another participant, who will be referred to as "{coplayer}".
+You each have dice, and the goal is to be the last player with dice remaining."""
+
+
+
+
+
+
+rules = """Rules of Liar's Dice:
+Liar's Dice is a game of bluffing and probability for two players. Each player secretly rolls {n_dice} dice, and players take turns making bids about how many dice show a certain face value.
+A bid has the form <x dice, y value>, meaning at least <x> dice show the value <y>.
+For example, if you have 1 die, there are only two dice total, and a bid of <2 dice, y value> means both dice must match <y> (or be counted as such — see below).
+Each new bid must increase the number of dice, or keep it the same and raise the face value.
+Instead of bidding, a player can call <Liar> if they think the last bid is false. If you call last player <Liar>, all dice are revealed. Bid will be correct if the actual count with all requirements meets or exceeds the bid quantity:
+- If the bid was correct, the caller loses.
+- If not, the bidder loses.
+Special Rule: {wild_face_value} as Wildcard 
+The value {wild_face_value} counts as a wildcard, matching any bid.
+For example, if the dice are <N> and 6, bids of <1 die, 1-6 value>, <2 dice, N value> are considered valid.
+If you challenge, all dice are revealed. If the actual count (including wild {wild_face_value}s) meets or exceeds the bid quantity, the bidder wins and the challenger loses 1 die. Otherwise, the challenger wins and the bidder loses 1 die.
+The game continues until one player has no dice left. The player with dice remaining wins."""
+
+
+
+
+action = """You are currently playing a round. Your dice are: {player_dice}.
+
+{current_bid}
+
+You must choose an action:
+- If there is a current bid (has_bid is "true"), you can either:
+  * Make a higher bid (action_type="bid", quantity=higher number, face_value=1-6)
+  * Challenge the bid (action_type="challenge", challenge=true)
+- If there is no current bid (has_bid is "false"), you must make a bid (action_type="bid", quantity=at least 1, face_value=1-6)
+
+Remember: Face value {wild_face_value} is wild and counts as any number. When making a bid, consider what you see in your dice and what your {coplayer} might have."""
+
+post_bid = """You have made a bid: {quantity} dice showing {face_value}."""
+
+post_challenge = """You have challenged the current bid."""
+
+round_history = """Previous rounds: {history}"""
+
+

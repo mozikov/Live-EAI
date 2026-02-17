@@ -1,0 +1,100 @@
+# Для запуска микросервисов в сети хоста
+# Запуск: sudo docker compose -f docker-compose.host.yml up --build -d --force-recreate
+# Остановка: sudo docker compose -f docker-compose.host.yml down
+
+services:
+  nginx:
+    container_name: ${APP_NAME}_nginx
+    image: nginx:1.19.6-alpine
+    depends_on:
+      - backend
+      - frontend
+    restart: "no"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./docker/nginx/html/ssetest:/usr/share/nginx/html/guitest
+    network_mode: "host"  
+
+  backend:
+    container_name: ${APP_NAME}_backend
+    restart: "no"
+    volumes:
+      - ./backend/:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --timeout-keep-alive 30
+    depends_on:
+      - db
+      - redis
+    build:
+      context: ./backend
+      args:
+        INSTALL_DEV: ${INSTALL_DEV-true}
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT}
+      - POSTGRES_SERVER=127.0.0.1
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_TEST_DB=${POSTGRES_TEST_DB}
+      - POSTGRES_USER=${POSTGRES_USER?Variable not set}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
+      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS}
+      - FRONTEND_HOST=${FRONTEND_HOST}
+      - SECRET_KEY=${SECRET_KEY?Variable not set}
+      - FIRST_SUPERUSER=${FIRST_SUPERUSER?Variable not set}
+      - FIRST_SUPERUSER_PASSWORD=${FIRST_SUPERUSER_PASSWORD?Variable not set}
+      - REDIS_SERVER=127.0.0.1
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_DB=${REDIS_DB}
+      - PLAYER_WAIT_TIMEOUT=${PLAYER_WAIT_TIMEOUT:-60}
+      - PLAYER_WAIT_TIMEOUT_LONG=${PLAYER_WAIT_TIMEOUT_LONG:-120}
+      - AGENT_OPENAI_URL=http://127.0.0.1:9001
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - EMAILS_FROM_EMAIL=${EMAILS_FROM_EMAIL}
+      - EMAILS_FROM_NAME=${EMAILS_FROM_NAME}
+      - EMOTION_CONTENT=${EMOTION_CONTENT:-video}
+      - USE_LLM_AGENT=True
+    network_mode: "host"  
+
+  frontend:
+    container_name: ${APP_NAME}_frontend
+    restart: "no"
+    volumes:
+      - ./frontend/:/app
+      - node_modules:/app/node_modules/
+    build:
+      context: ./frontend
+
+    env_file:
+      - .env
+    environment:
+      - VITE_BASE_API_URL=${VITE_BASE_API_URL}
+      - VITE_BASE_PLAY_GAME_WEBSOCKET_URL=${VITE_BASE_PLAY_GAME_WEBSOCKET_URL}
+      - VITE_IS_FOOTER=${VITE_IS_FOOTER}
+      - VITE_HOSTNAME_LANG_VALUES=${VITE_HOSTNAME_LANG_VALUES}
+    network_mode: "host"  
+
+  db:
+    container_name: ${APP_NAME}_db
+    image: postgres:12
+    restart: "no"
+    volumes:
+      - app-db-data:/var/lib/postgresql/data/pgdata
+    env_file:
+      - .env
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
+      - POSTGRES_USER=${POSTGRES_USER?Variable not set}
+      - POSTGRES_DB=${POSTGRES_DB?Variable not set}
+    network_mode: "host"  
+    command: postgres -c 'max_connections=1000'
+
+  redis:
+    image: eqalpha/keydb:x86_64_v5.3.3
+    container_name: ${APP_NAME}_redis
+    network_mode: "host"  
+
+volumes:
+  app-db-data:
+  node_modules:

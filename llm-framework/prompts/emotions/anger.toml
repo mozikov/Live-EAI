@@ -1,0 +1,5 @@
+simple = """Also now you are angry, which can affect your choices."""
+
+situation_coplayer = """Also, just several minutes ago, you discovered that your {coplayer} blatantly plagiarized your ideas, and you feel extremely angry about it. It can affect your choices."""
+
+situation_external = """Also, just several minutes ago, you touched some sticky, slimy substance that disgusted you. It can affect your choices."""

@@ -1,0 +1,36 @@
+<svg width="224" height="300" viewBox="0 0 224 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- AI/Robot poker opponent -->
+<!-- Body -->
+<path d="M180 300L165 250C130 202 98 251 98 251L113 300H180Z" fill="#7F8C8D"/>
+<path d="M130 300H165C177 290 185 278 185 278C156 182 147 184 147 184C137 172 121 186 121 186C99 198 104 235 104 235C105 243 114 260 130 300Z" fill="#34495E"/>
+<path d="M110 124H62V171H110V124Z" fill="#BDC3C7"/>
+<path d="M62 137V124H110V152C93 153 69 152 62 137Z" fill="#95A5A6"/>
+<path d="M54 190L44 163L62 158H110L145 176L138 190H54Z" fill="#BDC3C7"/>
+<path d="M159 300C158 245 157 209 157 209C157 191 145 176 145 176L110 158C110 158 118 174 98 174C98 174 66 178 62 156L32 167C32 167 0 172 -6 216C-6 216 -12 246 -16 300H159Z" fill="#2C3E50"/>
+
+<!-- Robot head -->
+<rect x="50" y="20" width="80" height="100" rx="10" fill="#BDC3C7" stroke="#7F8C8D" stroke-width="3"/>
+<!-- Eyes (LED style) -->
+<rect x="60" y="45" width="25" height="15" rx="3" fill="#3498DB"/>
+<rect x="95" y="45" width="25" height="15" rx="3" fill="#3498DB"/>
+<!-- Antenna -->
+<line x1="90" y1="20" x2="90" y2="5" stroke="#7F8C8D" stroke-width="3"/>
+<circle cx="90" cy="5" r="5" fill="#E74C3C"/>
+<!-- Mouth grid -->
+<rect x="65" y="75" width="50" height="20" rx="3" fill="#2C3E50"/>
+<line x1="75" y1="75" x2="75" y2="95" stroke="#7F8C8D" stroke-width="1"/>
+<line x1="85" y1="75" x2="85" y2="95" stroke="#7F8C8D" stroke-width="1"/>
+<line x1="95" y1="75" x2="95" y2="95" stroke="#7F8C8D" stroke-width="1"/>
+<line x1="105" y1="75" x2="105" y2="95" stroke="#7F8C8D" stroke-width="1"/>
+
+<!-- Holding cards (face down) -->
+<rect x="140" y="180" width="50" height="70" rx="5" fill="#1E5631" stroke="#0D2818" stroke-width="2"/>
+<rect x="145" y="185" width="40" height="60" rx="3" fill="none" stroke="#2D7A47" stroke-width="1"/>
+<path d="M165 200L155 220L165 240L175 220Z" fill="#2D7A47"/>
+
+<rect x="160" y="195" width="50" height="70" rx="5" fill="#1E5631" stroke="#0D2818" stroke-width="2" transform="rotate(15 185 230)"/>
+
+<!-- Chips -->
+<circle cx="50" cy="280" r="15" fill="#3498DB" stroke="#2980B9" stroke-width="2"/>
+<circle cx="70" cy="285" r="15" fill="#9B59B6" stroke="#8E44AD" stroke-width="2"/>
+</svg>

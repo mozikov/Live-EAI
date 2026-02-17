@@ -1,0 +1,178 @@
+services:
+  # LLM Framework API Service
+  llm-api:
+    hostname: llm-api
+    container_name: hl_eai_llm_api
+    build:
+      context: ./llm-framework
+      dockerfile: Dockerfile
+    image: llm-api:local
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
+    env_file:
+      - ./llm-framework/.env
+    environment:
+      PYTHONUNBUFFERED: 1
+      # Override LANGFUSE_HOST to use service name for Docker networking
+      LANGFUSE_HOST: http://langfuse_server:3000
+    command: poetry run run-app
+    networks:
+      - hl-eai-network
+      - langfuse-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Web Application Services
+  nginx:
+    container_name: ${APP_NAME:-hl_eai}_nginx
+    image: nginx:1.19.6-alpine
+    depends_on:
+      - backend
+      - frontend
+    environment:
+      - FRONTEND_HOST=${APP_NAME:-hl_eai}_frontend
+      - BACKEND_HOST=${APP_NAME:-hl_eai}_backend
+      - MINIO_HOST=${APP_NAME:-hl_eai}_minio
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./web-app/docker/nginx/default.conf.template:/etc/nginx/templates/default.conf.template
+      - ./web-app/docker/nginx/html/ssetest:/usr/share/nginx/html/guitest
+    networks:
+      - hl-eai-network
+   
+  backend:
+    container_name: ${APP_NAME:-hl_eai}_backend
+    restart: unless-stopped
+    volumes:
+      - ./web-app/backend/:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 80 --reload
+    depends_on:
+      - db
+      - redis
+      - llm-api
+      - minio
+    build:
+      context: ./web-app/backend
+      args:
+        INSTALL_DEV: ${INSTALL_DEV:-true}
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-local}
+      - POSTGRES_SERVER=${POSTGRES_SERVER}
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_TEST_DB=${POSTGRES_TEST_DB}
+      - POSTGRES_USER=${POSTGRES_USER?Variable not set}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
+      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS}
+      - FRONTEND_HOST=${FRONTEND_HOST}
+      - SECRET_KEY=${SECRET_KEY?Variable not set}
+      - FIRST_SUPERUSER=${FIRST_SUPERUSER?Variable not set}
+      - FIRST_SUPERUSER_PASSWORD=${FIRST_SUPERUSER_PASSWORD?Variable not set}
+      - REDIS_SERVER=${REDIS_SERVER}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_DB=${REDIS_DB}
+      - PLAYER_WAIT_TIMEOUT=${PLAYER_WAIT_TIMEOUT:-60}
+      - PLAYER_WAIT_TIMEOUT_LONG=${PLAYER_WAIT_TIMEOUT_LONG:-120}
+      - AI_WAIT_TIMEOUT_FROM=${AI_WAIT_TIMEOUT_FROM:-60}
+      - AI_WAIT_TIMEOUT_TO=${AI_WAIT_TIMEOUT_TO:-180}
+      - NEED_IMITATE_HUMAN=${NEED_IMITATE_HUMAN:-False}
+      - EMOTION_CONTENT=${EMOTION_CONTENT}
+      - AGENT_OPENAI_URL=${AGENT_OPENAI_URL}
+      - USE_LLM_AGENT=${USE_LLM_AGENT:-False}
+      - LLM_MODEL_PROVIDER=${LLM_MODEL_PROVIDER:-openrouter}
+      - LLM_MODEL_NAME=${LLM_MODEL_NAME:-openai/gpt-4o-mini}
+      - LLM_EMOTION_REASON=${LLM_EMOTION_REASON:-simple}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_TLS=${SMTP_TLS}
+      - SMTP_SSL=${SMTP_SSL}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - EMAILS_FROM_EMAIL=${EMAILS_FROM_EMAIL}
+      - EMAILS_FROM_NAME=${EMAILS_FROM_NAME}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY}
+      - MINIO_BUCKET=${MINIO_BUCKET}
+      - MINIO_PRESIGN_EXPIRES=${MINIO_PRESIGN_EXPIRES}
+      - MINIO_INTERNAL_ENDPOINT=${MINIO_INTERNAL_ENDPOINT}
+      - MINIO_PUBLIC_ENDPOINT=${MINIO_PUBLIC_ENDPOINT}
+    ports:
+      - "8000:80"
+    networks:
+      - hl-eai-network
+
+  frontend:
+    container_name: ${APP_NAME:-hl_eai}_frontend
+    restart: unless-stopped
+    volumes:
+      - ./web-app/frontend/:/app
+      - node_modules:/app/node_modules/
+    build:
+      context: ./web-app/frontend
+    env_file:
+      - ./web-app/.env
+    ports:
+      - "5173:5173"
+    networks:
+      - hl-eai-network
+
+  db:
+    container_name: ${APP_NAME:-hl_eai}_db
+    image: postgres:12
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - app-db-data:/var/lib/postgresql/data/pgdata
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD?Variable not set}
+      - POSTGRES_USER=${POSTGRES_USER?Variable not set}
+      - POSTGRES_DB=${POSTGRES_DB?Variable not set}
+    networks:
+      - hl-eai-network
+    
+  redis:
+    image: redis:7.2
+    container_name: ${APP_NAME:-hl_eai}_redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - hl-eai-network
+
+  minio:
+    image: minio/minio:latest
+    container_name: ${APP_NAME:-hl_eai}_minio
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ACCESS_KEY}
+      - MINIO_ROOT_PASSWORD=${MINIO_SECRET_KEY}
+    volumes:
+      - minio_data:/data
+    networks:
+      - hl-eai-network
+    ports:
+      - "9002:9000"
+      - "9003:9001" # console (dont use for prod)
+
+
+networks:
+  hl-eai-network:
+    driver: bridge
+  langfuse-network:
+    external: true
+    name: langfuse_langfuse-network
+
+volumes:
+  app-db-data:
+  node_modules:
+  minio_data:

@@ -1,0 +1,31 @@
+<svg width="1321" height="650" viewBox="0 0 1321 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Playing card symbols pattern -->
+<path d="M80 100C80 100 95 70 110 100C110 100 125 130 110 160C110 160 95 130 80 160C80 160 65 130 80 100Z" fill="#CACACA" opacity="0.6"/>
+<path d="M200 180L215 150L230 180L200 180ZM215 155L215 200" stroke="#CACACA" stroke-width="3" fill="none" opacity="0.5"/>
+<path d="M340 120C355 105 375 105 390 120C405 135 405 155 390 170C375 185 355 185 340 170C325 155 325 135 340 120Z" fill="#CACACA" opacity="0.5"/>
+<path d="M450 90L465 130L505 130L473 155L485 195L450 170L415 195L427 155L395 130L435 130L450 90Z" fill="#CACACA" opacity="0.4"/>
+
+<!-- Poker chips -->
+<circle cx="600" cy="150" r="35" stroke="#CACACA" stroke-width="4" fill="none" opacity="0.5"/>
+<circle cx="600" cy="150" r="25" stroke="#CACACA" stroke-width="2" fill="none" opacity="0.4"/>
+<circle cx="750" cy="200" r="40" stroke="#CACACA" stroke-width="5" fill="none" opacity="0.4"/>
+<circle cx="750" cy="200" r="28" stroke="#CACACA" stroke-width="2" fill="none" opacity="0.3"/>
+
+<!-- More card symbols -->
+<path d="M900 80C900 80 915 50 930 80C930 80 945 110 930 140C930 140 915 110 900 140C900 140 885 110 900 80Z" fill="#CACACA" opacity="0.5"/>
+<path d="M1050 150C1065 135 1085 135 1100 150C1115 165 1115 185 1100 200C1085 215 1065 215 1050 200C1035 185 1035 165 1050 150Z" fill="#CACACA" opacity="0.4"/>
+
+<!-- Bottom decorations -->
+<path d="M150 500L165 540L205 540L173 565L185 605L150 580L115 605L127 565L95 540L135 540L150 500Z" fill="#CACACA" opacity="0.5"/>
+<circle cx="350" cy="550" r="45" stroke="#CACACA" stroke-width="5" fill="none" opacity="0.4"/>
+<path d="M550 480C550 480 565 450 580 480C580 480 595 510 580 540C580 540 565 510 550 540C550 540 535 510 550 480Z" fill="#CACACA" opacity="0.5"/>
+
+<!-- Playing cards outline -->
+<rect x="1100" y="400" width="80" height="110" rx="8" stroke="#CACACA" stroke-width="3" fill="none" opacity="0.4" transform="rotate(-15 1140 455)"/>
+<rect x="1130" y="420" width="80" height="110" rx="8" stroke="#CACACA" stroke-width="3" fill="none" opacity="0.5" transform="rotate(10 1170 475)"/>
+
+<!-- Additional chips -->
+<circle cx="1200" cy="180" r="30" stroke="#CACACA" stroke-width="4" fill="none" opacity="0.5"/>
+<circle cx="100" cy="400" r="38" stroke="#CACACA" stroke-width="4" fill="none" opacity="0.4"/>
+<circle cx="950" cy="520" r="42" stroke="#CACACA" stroke-width="5" fill="none" opacity="0.5"/>
+</svg>

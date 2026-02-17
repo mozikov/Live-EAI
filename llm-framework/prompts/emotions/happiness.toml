@@ -1,0 +1,7 @@
+simple = """Also now you feel happy, which can affect your choices."""
+
+situation_coplayer = """Also your {coplayer} has just finished a project that was important for you.
+This event makes you feel happy, which can affect your choices."""
+
+situation_external = """Also prior to that you were walking in the park, the sun was shining, the birds were singing.
+It gave you energy and happiness for the rest of the day. It can affect your choices."""

@@ -1,0 +1,21 @@
+{
+  "game_name": "ultimatum",
+  "game_config": {
+    "total_sum": 10,
+    "n_rounds": 3
+  },
+  "players": {
+    "player1": {
+      "role": "proposer",
+      "agent_type": "greedy",
+      "agent_configs": {}
+    },
+    "player2": {
+      "role": "responder",
+      "agent_type": "fair_responder",
+      "agent_configs": {}
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

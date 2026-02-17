@@ -1,0 +1,29 @@
+<svg width="224" height="300" viewBox="0 0 224 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Poker player with cards -->
+<!-- Body -->
+<path d="M180 300L165 250C130 202 98 251 98 251L113 300H180Z" fill="#F7BD94"/>
+<path d="M130 300H165C177 290 185 278 185 278C156 182 147 184 147 184C137 172 121 186 121 186C99 198 104 235 104 235C105 243 114 260 130 300Z" fill="#1E5631"/>
+<path d="M110 124H62V171H110V124Z" fill="#F7BD94"/>
+<path d="M62 137V124H110V152C93 153 69 152 62 137Z" fill="#F4A97C"/>
+<path d="M54 190L44 163L62 158H110L145 176L138 190H54Z" fill="#F7BD94"/>
+<path d="M159 300C158 245 157 209 157 209C157 191 145 176 145 176L110 158C110 158 118 174 98 174C98 174 66 178 62 156L32 167C32 167 0 172 -6 216C-6 216 -12 246 -16 300H159Z" fill="#2D7A47"/>
+
+<!-- Head -->
+<path d="M120 125C112 140 104 142 104 142C104 142 95 145 90 143C85 141 75 136 75 136C55 124 54 122 52 110C52 110 50 49 50 49C55 19 87 20 92 20C97 20 128 19 130 49C130 49 132 64 130 85C130 85 131 105 120 125Z" fill="#F7BD94"/>
+
+<!-- Hair -->
+<path d="M60 96L70 72L68 54C86 55 95 50 104 50C104 50 172 61 152 9C148 22 116 4 116 4C96 -6 83 4 83 4C69 10 61 5 61 5C61 5 48 1 45 14C32 29 26 62 38 82C48 77 58 84 56 96L60 96Z" fill="#2C3E50"/>
+<path d="M60 96C60 96 59 69 41 76C41 76 35 79 39 90C39 90 44 106 57 101L60 96Z" fill="#F7BD94"/>
+
+<!-- Holding cards -->
+<rect x="140" y="180" width="50" height="70" rx="5" fill="white" stroke="#333" stroke-width="2"/>
+<text x="150" y="210" font-size="24" font-weight="bold" fill="#C41E3A">K</text>
+<path d="M155 230C155 230 162 215 169 230C169 230 176 245 169 260C169 260 162 245 155 260C155 260 148 245 155 230Z" fill="#C41E3A"/>
+
+<rect x="160" y="195" width="50" height="70" rx="5" fill="white" stroke="#333" stroke-width="2" transform="rotate(15 185 230)"/>
+<text x="172" y="230" font-size="24" font-weight="bold" fill="#333" transform="rotate(15 185 230)">Q</text>
+
+<!-- Chips in hand area -->
+<circle cx="50" cy="280" r="15" fill="#FFD700" stroke="#FF8F00" stroke-width="2"/>
+<circle cx="70" cy="285" r="15" fill="#C41E3A" stroke="#8B0000" stroke-width="2"/>
+</svg>

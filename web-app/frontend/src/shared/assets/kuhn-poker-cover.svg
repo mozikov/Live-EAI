@@ -1,0 +1,38 @@
+<svg width="342" height="190" viewBox="0 0 342 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Kuhn Poker game cover -->
+<!-- Background poker table feel -->
+<rect x="0" y="0" width="342" height="190" rx="20" fill="#1E5631"/>
+<rect x="5" y="5" width="332" height="180" rx="17" fill="none" stroke="#2D7A47" stroke-width="2"/>
+
+<!-- Three playing cards (J, Q, K) -->
+<g transform="translate(50, 40)">
+  <!-- Jack card -->
+  <rect x="0" y="0" width="70" height="100" rx="6" fill="white" stroke="#333" stroke-width="2"/>
+  <text x="10" y="28" font-size="22" font-weight="bold" fill="#333">J</text>
+  <path d="M35 50L25 70L35 90L45 70Z" fill="#333"/>
+</g>
+
+<g transform="translate(130, 30)">
+  <!-- Queen card (slightly raised) -->
+  <rect x="0" y="0" width="70" height="100" rx="6" fill="white" stroke="#333" stroke-width="2"/>
+  <text x="10" y="28" font-size="22" font-weight="bold" fill="#C41E3A">Q</text>
+  <path d="M35 45C35 45 22 30 22 40C22 50 35 60 35 60C35 60 48 50 48 40C48 30 35 45 35 45Z" fill="#C41E3A"/>
+</g>
+
+<g transform="translate(210, 40)">
+  <!-- King card -->
+  <rect x="0" y="0" width="70" height="100" rx="6" fill="white" stroke="#333" stroke-width="2"/>
+  <text x="10" y="28" font-size="22" font-weight="bold" fill="#C41E3A">K</text>
+  <path d="M35 50C35 50 22 35 22 45C22 55 35 65 35 65C35 65 48 55 48 45C48 35 35 50 35 50Z" fill="#C41E3A"/>
+</g>
+
+<!-- Poker chips decoration -->
+<circle cx="30" cy="160" r="20" fill="#FFD700" stroke="#FF8F00" stroke-width="3"/>
+<circle cx="30" cy="160" r="12" fill="none" stroke="#FF8F00" stroke-width="1" stroke-dasharray="4 3"/>
+
+<circle cx="312" cy="30" r="18" fill="#C41E3A" stroke="#8B0000" stroke-width="3"/>
+<circle cx="312" cy="30" r="10" fill="none" stroke="#8B0000" stroke-width="1" stroke-dasharray="4 3"/>
+
+<!-- Title area -->
+<text x="171" y="175" font-size="16" font-weight="bold" fill="#FFD700" text-anchor="middle">KUHN POKER</text>
+</svg>

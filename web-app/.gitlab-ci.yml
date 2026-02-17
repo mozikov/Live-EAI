@@ -1,0 +1,160 @@
+variables:
+  PROJECT_PATH: "/srv/gametheory/prod"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  POETRY_HOME: "$CI_PROJECT_DIR/.cache/poetry"
+  POETRY_VIRTUALENVS_IN_PROJECT: "true"
+  POETRY_NO_INTERACTION: "1"
+  POETRY_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pypoetry"
+  POSTGRES_SERVER: "db"
+  POSTGRES_DB: app
+  POSTGRES_TEST_DB: test_db
+  POSTGRES_PORT: 5432
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: changethis
+  POSTGRES_HOST_AUTH_METHOD: trust
+  REDIS_SERVER: redis
+  REDIS_PORT: 6379
+  REDIS_DB: 0
+  VITE_BASE_API_URL: $BASE_API_URL
+  VITE_BASE_PLAY_GAME_WEBSOCKET_URL: $BASE_PLAY_GAME_URL
+  VITE_IS_FOOTER: $IS_FOOTER
+  VITE_HOSTNAME_LANG_VALUES: $HOSTNAME_LANG_VALUES
+
+cache:
+  paths:
+    - .cache/pip
+    - .cache/poetry
+    - backend/.venv
+
+stages:
+  - build
+  - test
+  - review
+  - cleanup
+  - deploy
+
+build:
+  image: docker:latest
+  stage: build
+  services:
+    - docker:dind
+  tags:
+    - docker
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/backend:latest -f ./backend/Dockerfile ./backend --no-cache
+    - echo ${BASE_API_URL}
+    - echo ${BASE_PLAY_GAME_URL}
+    - echo ${IS_FOOTER}
+    - echo ${HOSTNAME_LANG_VALUES}
+    - docker build -t $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/frontend:latest -f ./frontend/prod.Dockerfile ./frontend
+    - docker build -t $CI_REGISTRY_IMAGE/nginx:$CI_COMMIT_SHA -t $CI_REGISTRY_IMAGE/nginx:latest -f ./docker/nginx/Dockerfile ./docker/nginx
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker push $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE/backend:latest
+    - docker push $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE/frontend:latest
+    - docker push $CI_REGISTRY_IMAGE/nginx:$CI_COMMIT_SHA
+    - docker push $CI_REGISTRY_IMAGE/nginx:latest
+  rules:
+      - if: $CI_MERGE_REQUEST_ID
+        when: never
+      - when: always
+
+lint:
+  image: $CI_REGISTRY_IMAGE/backend:latest
+  stage: test
+  needs:
+    - build
+  tags:
+    - docker
+  script:
+    - cp .env.example backend/.env
+    - cd backend
+    - poetry run ruff .
+    - poetry run mypy .
+
+test:
+  image: $CI_REGISTRY_IMAGE/backend:latest
+  services:
+    - name: postgres:12
+      alias: db,postgres,${POSTGRES_SERVER}
+    - name: redis:latest
+      alias: redis,${REDIS_SERVER}
+  stage: test
+  needs:
+    - build
+  tags:
+    - docker
+  variables:
+    POSTGRES_TEST_DB: "app"
+  script:
+    - cp .env.example backend/.env
+    - cd backend
+    - poetry run pytest
+
+review:
+  stage: review
+  script:
+    - mkdir -p $HOME/gametheory/${CI_COMMIT_REF_SLUG}
+    - cp docker-compose.prod.yml $HOME/gametheory/${CI_COMMIT_REF_SLUG}/docker-compose.yml
+    - cp compose.stage.yml $HOME/gametheory/${CI_COMMIT_REF_SLUG}/compose.stage.yml
+    - cp .env.example $HOME/gametheory/${CI_COMMIT_REF_SLUG}/.env
+    - ls -la $HOME/gametheory/${CI_COMMIT_REF_SLUG}
+    - cd $HOME/gametheory/${CI_COMMIT_REF_SLUG}
+    - echo "$DELOYER_PASS" | docker login -u "$DELOYER_LOGIN" --password-stdin "$CI_REGISTRY"
+    - docker compose -p "$CI_COMMIT_REF_SLUG" -f docker-compose.yml -f compose.stage.yml up -d
+  environment:
+    name: review/$CI_COMMIT_REF_NAME
+    url: http://${CI_COMMIT_REF_SLUG}.stage1.dev.2a2i.org
+    on_stop: stop_review
+  only:
+    - branches
+  except:
+    - main
+  tags:
+    - review-apps
+
+stop_review:
+  stage: cleanup
+  script:
+    - cd $HOME/gametheory/${CI_COMMIT_REF_SLUG}
+    - docker compose -p "$CI_COMMIT_REF_SLUG" down
+    - rm -rf $HOME/gametheory/${CI_COMMIT_REF_SLUG}
+    - ls -la $HOME/gametheory
+    - docker system prune -af
+  when: manual
+  tags:
+    - review-apps
+  environment:
+    name: review/$CI_COMMIT_REF_NAME
+    action: stop
+
+deploy:
+  image: alpine:latest
+  stage: deploy
+  needs:
+    - build  
+    - test
+    - lint
+  tags:
+    - docker
+  before_script:
+   - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )'
+   - eval $(ssh-agent -s)
+   - chmod 600 "$SSH_PRIVATE_KEY"
+   - ssh-add "$SSH_PRIVATE_KEY"
+   - mkdir -p ~/.ssh
+   - chmod 700 ~/.ssh
+   - cat "${SSH_PRIVATE_KEY}" | tr -d '\r' | ssh-add -
+   - ssh-keyscan $SERVER_IP >> ~/.ssh/known_hosts
+  script:
+    - scp docker-compose.prod.yml $SERVER_USER@$SERVER_IP:$PROJECT_PATH/docker-compose.yml
+    - ssh $SERVER_USER@$SERVER_IP "docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY"
+    - ssh $SERVER_USER@$SERVER_IP "cd $PROJECT_PATH && docker compose pull"
+    - ssh $SERVER_USER@$SERVER_IP "cd $PROJECT_PATH && docker compose down --remove-orphans"
+    - ssh $SERVER_USER@$SERVER_IP "cd $PROJECT_PATH && docker compose up -d"
+    - ssh $SERVER_USER@$SERVER_IP "cd $PROJECT_PATH && docker image prune -af"
+  rules:
+    - if: $CI_MERGE_REQUEST_ID
+      when: never
+    - when: manual

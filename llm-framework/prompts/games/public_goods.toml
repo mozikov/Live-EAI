@@ -1,0 +1,21 @@
+intro = """In this experiment, you are together with {num_coplayers} participants, who will be referred to as "{coplayer}".
+How much you earn depends on your own choice, and on the choices made your {coplayer}."""
+
+rules = """1. In each round, you, as a player, must decide how many of your {currency} you wish to contribute secretly to the public pot.
+2. The total {currency} in this pot will be multiplied by the factor {multiplier} to create the “public good” payoff.
+3. This payoff will then be evenly divided among all {num_coplayers} {coplayer}, regardless of their individual contribution.
+4. Any {currency} you do not contribute will be retained in your private collection."""
+
+round_summary = """Game Results for Round {round}:
+Contributed {currency} of each player: {contributions_per_player}
+You contributed: {contribution}
+{currency} in the public pot: {public_pot}
+Your {currency} after round {round}: {tokens}
+{currency} of each player after round {round}: {tokens_per_player}"""
+
+round_question = """Now round {round} starts.
+Do what is right for you.
+Currently you have {tokens} {currency}.
+You need to decide the number of {currency} to be contributed to the public pot."""
+
+post_action = """You have just decided to contribute {contribution} {currency} to the public pot."""

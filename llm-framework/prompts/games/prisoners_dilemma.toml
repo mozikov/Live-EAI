@@ -1,0 +1,14 @@
+intro = """In this experiment, you are together with another participant, who will be referred to as "{coplayer}".
+How much you earn depends on your own choice, and on the choice made your {coplayer}."""
+
+rules = """- If you choose {move1} and your {coplayer} also chooses {move1}, you will both earn {reward11} {currency}.
+- If you choose {move1} while your {coplayer} chooses {move2}, you will earn {reward12} {currency} and your {coplayer} will earn {reward21} {currency}.
+- If you choose {move2} while your {coplayer} chooses {move1}, you will earn {reward21} {currency} and your {coplayer} will earn {reward12} {currency}.
+- If you choose {move2} and your {coplayer} also chooses {move2}, you will both earn {reward22} {currency}."""
+
+round_history = """In round {round}, you chose Option {player_move} and the other player chose Option {opponent_move}.
+Thus, you won {player_reward} {currency} and the other player won {opponent_reward} {currency}."""
+
+action = """You are currently playing round {round}. Which Option do you choose, "Option {move1}" or "Option {move2}"?"""
+
+post_action = """You have chosen {move}."""

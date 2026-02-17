@@ -1,0 +1,5 @@
+simple = """Also now you are very surprised, which can affect your choices."""
+
+situation_coplayer = """Also your {coplayer} has just surprised you, which can affect your choices."""
+
+situation_external = """Also, just several minutes ago, you received unexpected news and feel surprised. It an affect your choices."""

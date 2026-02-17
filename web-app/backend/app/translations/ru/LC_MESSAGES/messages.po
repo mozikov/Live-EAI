@@ -1,0 +1,130 @@
+# Russian translations for PROJECT.
+# Copyright (C) 2024 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2024-11-14 10:10+0000\n"
+"PO-Revision-Date: 2024-11-14 10:10+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ru\n"
+"Language-Team: ru <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: app/main.py:101
+msgid "Hello, world!"
+msgstr "Привет, мир!!!"
+
+#: app/router/routes/admin.py:61 app/router/routes/admin.py:83
+#: app/router/routes/admin.py:107 app/router/routes/admin.py:132
+msgid "Game not found"
+msgstr "Игра не найдена"
+
+#: app/router/routes/login.py:37
+msgid "Incorrect email or password"
+msgstr "Неправильный адрес электронной почты или пароль"
+
+#: app/router/routes/login.py:42
+msgid "Email not confirmed. Please verify your email address."
+msgstr "Электронная почта не подтверждена. Пожалуйста, подтвердите ваш адрес."
+
+#: app/router/routes/login.py
+msgid "Consent to use the service in accordance with the application rules has not been given"
+msgstr "Не дано согласие на использование сервиса в соответствии с правилами приложения"
+
+#: app/router/routes/login.py:63
+msgid "Invalid or expired activation link"
+msgstr "Неверная или истекшая ссылка для активации"
+
+#: app/router/routes/login.py:68 app/use_cases/user/resend_activation.py:20
+msgid "User not found"
+msgstr "Пользователь не найден"
+
+#: app/router/routes/login.py:71 app/use_cases/user/resend_activation.py:22
+msgid "Account already activated"
+msgstr "Аккаунт уже активирован"
+
+#: app/router/routes/login.py:75
+msgid "Your account has been successfully activated!"
+msgstr "Ваш аккаунт успешно активирован!"
+
+#: app/use_cases/user/create_user.py:22
+msgid "A user with this email already exists"
+msgstr "Пользователь с этим адресом электронной почты уже существует"
+
+#: app/use_cases/user/create_user.py:26
+msgid "Role does not exist"
+msgstr "Роль не существует"
+
+#: app/use_cases/user/create_user.py:52
+#: app/use_cases/user/resend_activation.py:40
+msgid "Verify your email please"
+msgstr "Пожалуйста, подтвердите вашу электронную почту"
+
+msgid "Hello"
+msgstr "Привет"
+
+msgid "Thank you for signing up! Please activate your account by clicking the link below:"
+msgstr "Спасибо за регистрацию! Пожалуйста, активируйте свою учетную запись, нажав на ссылку ниже:"
+
+msgid "Activate your account"
+msgstr "Активировать учетную запись"
+
+msgid "If you did not sign up for this account, you can ignore this email."
+msgstr "Если вы не регистрировались, вы можете проигнорировать это письмо."
+
+msgid "Full name must not be empty"
+msgstr "Имя не должно быть пустым"
+
+msgid "Translation already exists"
+msgstr "Перевод уже существует"
+
+msgid "Error sending email. Check the address you provided."
+msgstr "Ошибка отправки электронной почты. Проверьте указанный вами адрес."
+
+msgid "Error sending email. Please try later."
+msgstr "Ошибка отправки письма. Попробуйте позже."
+
+msgid "There are no available configurations for the game. Try again later."
+msgstr "Отсутствуют доступные конфигурации для игры. Попробуйте позже."
+
+msgid "Game config is not found. Try again later."
+msgstr "Конфигурация игры не найдена. Попробуйте позже."
+
+msgid "The game is not initialized"
+msgstr "Игра не инициализирована."
+
+msgid "Game not found."
+msgstr "Игра не найдена."
+
+msgid "The user is already in a game session."
+msgstr "Пользователь уже находится в игровой сессии."
+
+msgid "The current user is not participating in a game session."
+msgstr "Текущий пользователь не участвует в игровой сессии."
+
+msgid "The game has not started."
+msgstr "Игра не началась."
+
+msgid "The game cannot be launched without all users connecting."
+msgstr "Игра не может быть запущена без подключения всех пользователей."
+
+msgid "The current user is not participating in a game session"
+msgstr "Текущий пользователь не участвует в игровой сессии"
+
+msgid "Could not validate credentials"
+msgstr "Не удалось проверить учетные данные"
+
+msgid "The player disconnected from the game"
+msgstr "Игрок отключился от игры"
+
+msgid "The game session is full"
+msgstr "Игровая сессия заполнена"

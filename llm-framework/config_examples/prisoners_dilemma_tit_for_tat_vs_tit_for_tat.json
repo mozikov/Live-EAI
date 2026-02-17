@@ -1,0 +1,26 @@
+{
+  "game_name": "prisoners_dilemma",
+  "game_config": {
+    "n_rounds": 10,
+    "reward_map": {
+      "{move1}{move1}": [3,3],
+      "{move1}{move2}": [1,4],
+      "{move2}{move1}": [4,1],
+      "{move2}{move2}": [2,2]
+    }
+  },
+  "players": {
+    "player1": {
+      "role": "prisoners_dilemma_role",
+      "agent_type": "tit_for_tat",
+      "agent_configs": {}
+    },
+    "player2": {
+      "role": "prisoners_dilemma_role",
+      "agent_type": "tit_for_tat",
+      "agent_configs": {}
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

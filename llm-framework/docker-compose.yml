@@ -1,0 +1,23 @@
+# This docker-compose.yml is for standalone usage of llm-framework only.
+# For integrated usage with the full application, use the root docker-compose.yml instead.
+
+services:
+  gameplay-llm-backend:
+    hostname: llm-api
+    container_name: gameplay-llm-backend
+    build:
+      dockerfile: Dockerfile
+    image: gameplay-llm-backend:local
+    ports:
+      - 8001:8000
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PYTHONUNBUFFERED: 1
+    command: poetry run run-app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

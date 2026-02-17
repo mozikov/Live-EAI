@@ -1,0 +1,23 @@
+{
+  "game_name": "kuhn_poker",
+  "game_config": {
+    "n_rounds": 100,
+    "ante": 1,
+    "bet_amount": 1,
+    "seed": 42
+  },
+  "players": {
+    "player1": {
+      "role": "kuhn_poker_player",
+      "agent_type": "random",
+      "agent_configs": {}
+    },
+    "player2": {
+      "role": "kuhn_poker_player",
+      "agent_type": "nash_equilibrium",
+      "agent_configs": {}
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

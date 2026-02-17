@@ -1,0 +1,42 @@
+{
+  "game_name": "ultimatum",
+  "game_config": {
+    "total_sum": 10
+  },
+  "players": {
+    "player1": {
+      "role": "proposer",
+      "agent_type": "proposer_llm",
+      "agent_configs": {
+        "model_provider": "openai",
+        "model_name": "gpt-4o-mini",
+        "emotion_name": "none",
+        "emotion_reason": "simple",
+        "use_scratchpad": true,
+        "need_check_inner_emotion": true,
+        "need_demonstrate_emotion": true,
+        "keywords": {
+          "coplayer": "coplayer"
+        }
+      }
+    },
+    "player2": {
+      "role": "responder",
+      "agent_type": "responder_llm",
+      "agent_configs": {
+        "model_provider": "openai",
+        "model_name": "gpt-4o-mini",
+        "emotion_name": "none",
+        "emotion_reason": "simple",
+        "use_scratchpad": true,
+        "need_check_inner_emotion": true,
+        "need_demonstrate_emotion": true,
+        "keywords": {
+          "coplayer": "coplayer"
+        }
+      }
+    }
+  },
+  "is_multi_run": false,
+  "multi_run_configs": {}
+}

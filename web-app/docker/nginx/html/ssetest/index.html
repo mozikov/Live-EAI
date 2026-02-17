@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prisoner's Dilemma Game</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Prisoner's Dilemma Game</h2>
+        <div id="login-form" class="mb-4">
+            <h4>Login</h4>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Email:</label>
+                    <input type="email" class="form-control" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+
+        <div id="game-form" class="mb-4" style="display:none;">
+            <h4>Find Game</h4>
+            <form id="gameForm">
+                <div class="form-group">
+                    <label for="game">Game:</label>
+                    <input type="text" class="form-control" id="game" value="prisoner" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Find Game</button>
+            </form>
+        </div>
+
+        <div id="gameplay" style="display:none;">
+            <h4>Gameplay</h4>
+            <p id="status">Connecting to game...</p>
+            
+            <!-- Поле для отправки ID -->
+            <div id="idForm" style="display:none;">
+                <div class="form-group">
+                    <label for="userId">Enter your ID:</label>
+                    <input type="text" class="form-control" id="userId" required>
+                </div>
+                <button id="sendId" class="btn btn-primary">Send ID</button>
+            </div>
+            
+            <!-- Выбор действия: Cooperate или Defect -->
+            <div id="choices" class="mb-3" style="display:none;">
+                <button id="cooperate" class="btn btn-success">Cooperate</button>
+                <button id="defect" class="btn btn-danger">Defect</button>
+            </div>
+            
+            <!-- Результаты игры -->
+            <h4>Game Results</h4>
+            <ul id="results" class="list-group"></ul>
+        </div>
+    </div>
+
+    <script>
+        let token = '';
+        let ws;
+        let currentUser;
+
+        // Login form submission
+        $('#loginForm').on('submit', function(e) {
+            e.preventDefault();
+            const email = $('#username').val();
+            const password = $('#password').val();
+
+            function login() {
+                return $.ajax({
+                    url: '/api/login/access-token',
+                    type: 'POST',
+                    contentType: 'application/x-www-form-urlencoded',
+                    data: $.param({ username: email, password: password })
+                });
+            }
+
+            function fetchUserInfo(token) {
+                return $.ajax({
+                    url: '/api/users/current-user',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    }
+                });
+            }
+
+            login()
+                .then(function(response) {
+                    token = response.access_token;
+                    $('#login-form').hide();
+                    $('#game-form').show();
+                    return fetchUserInfo(token);
+                })
+                .then(function(userInfo) {
+                    currentUser = userInfo;
+                    console.log('User Info:', currentUser);
+                })
+                .catch(function(err) {
+                    alert('An error occurred: ' + (err.responseJSON?.detail || 'Unknown error'));
+                });
+        });
+
+        // Game form submission
+        $('#gameForm').on('submit', function(e) {
+            e.preventDefault();
+            const game = $('#game').val();
+            $.ajax({
+                url: '/api/games/find/' + game,
+                type: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                },
+                success: function(response) {
+                    const gameToken = response;
+                    $('#game-form').hide();
+                    $('#gameplay').show();
+                    startWebSocket(gameToken);
+                },
+                error: function(err) {
+                    alert('Game not found!');
+                }
+            });
+        });
+
+        function startWebSocket(gameToken) {
+            ws = new WebSocket('ws://localhost/api/games/play/' + gameToken);
+
+            ws.onopen = function() {
+                $('#status').text('Connected to game');
+            };
+
+            ws.onmessage = function(event) {
+                const message = JSON.parse(event.data);
+                if (message.type === 'handshake') {
+                    const userId = $('#userId').val();
+                    ws.send(JSON.stringify({ id: currentUser.id }));
+                } else if (message.type === 'move') {
+                    $('#status').text('It\'s your turn to make a move');
+                    enableChoices();
+                    $('#choices').show();
+                } else if (message.type === 'results') {
+                    $('#status').text('Waiting for the next move');
+                    displayResults(message.content);
+                    disableChoices();
+                    $('#choices').hide();
+                } else if (message.type === 'wait') {
+                    $('#status').text(message.content);
+                    disableChoices();
+                    $('#choices').hide();
+                } else if (message.type === 'game_over') {
+                    const playerA_payoff = message.content.playerA_payoff;
+                    const playerB_payoff = message.content.playerB_payoff;
+                    const resultPlayerA = $('<p>').text(`Player A Payoff = ${playerA_payoff}`)
+                    const resultPlayerB = $('<p>').text(`Player B Payoff = ${playerB_payoff}`)
+                    
+                    $('#status').html('');
+                    $('#status').append(resultPlayerA);
+                    $('#status').append(resultPlayerB);
+                    disableChoices();
+                    $('#choices').hide();
+                }
+            };
+
+            $('#sendId').on('click', function() {
+                const userId = $('#userId').val();
+                ws.send(JSON.stringify({ id: userId }));
+                $('#idForm').hide();
+            });
+
+            $('#cooperate').on('click', function() {
+                sendMove('Cooperate');
+            });
+
+            $('#defect').on('click', function() {
+                sendMove('Defect');
+            });
+
+            function sendMove(choice) {
+                ws.send(JSON.stringify({ strategy: choice }));
+                $('#status').text('Move sent: ' + choice);
+                disableChoices();
+            }
+
+            function displayResults(results) {
+                const playerA_strategy = results.playerA_strategy;
+                const playerB_strategy = results.playerB_strategy;
+                const playerA_payoff = results.playerA_payoff;
+                const playerB_payoff = results.playerB_payoff;
+
+                const resultPlayerA = $('<p>').text(`Player A: Strategy = ${playerA_strategy}, Payoff = ${playerA_payoff}`)
+                const resultPlayerB = $('<p>').text(`Player B: Strategy = ${playerB_strategy}, Payoff = ${playerB_payoff}`)
+                
+
+                const resultItem = $('<li>').addClass('list-group-item').append([resultPlayerA, resultPlayerB]);
+                $('#results').append(resultItem);
+            }
+
+            function disableChoices() {
+                $('#cooperate').prop('disabled', true);
+                $('#defect').prop('disabled', true);
+            }
+
+            function enableChoices() {
+                $('#cooperate').prop('disabled', false);
+                $('#defect').prop('disabled', false);
+            }
+
+            ws.onclose = function() {
+                $('#status').text('Connection closed');
+            };
+
+            ws.onerror = function() {
+                $('#status').text('Connection error');
+            };
+        }
+
+    </script>
+</body>
+</html>
